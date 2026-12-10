@@ -5,6 +5,8 @@
      "# comentario" → comentario explicativo (la línea entera)
      "!root comando"→ línea de comando con prompt de root (#)
      "PS> comando"  → línea de comando de PowerShell
+     "CMD> comando" → línea de comando de CMD de Windows
+     "R> comando"   → expresión de la consola de R
      "| salida"     → salida del programa (atenuada)
      cualquier otra → texto plano
    ========================================================================== */
@@ -136,9 +138,18 @@
         salida.push(tk('prompt', esp.prompt) + resaltarComando(esp.resto));
         continue;
       }
-      // PowerShell
+      // PowerShell y CMD de Windows
       if (l.indexOf('PS> ') === 0) {
         salida.push(tk('prompt', 'PS> ') + resaltarComando(l.slice(4)));
+        continue;
+      }
+      if (l.indexOf('CMD> ') === 0) {
+        salida.push(tk('prompt', 'CMD> ') + resaltarComando(l.slice(5)));
+        continue;
+      }
+      // Consola de R
+      if (l.indexOf('R> ') === 0) {
+        salida.push(tk('prompt', 'R> ') + resaltarComando(l.slice(3)));
         continue;
       }
       // Prompt de usuario
@@ -167,6 +178,8 @@
       if (l.indexOf('$ ') === 0) { out.push(l.slice(2)); continue; }
       if (l.indexOf('!root ') === 0) { out.push('sudo ' + l.slice(6)); continue; }
       if (l.indexOf('PS> ') === 0) { out.push(l.slice(4)); continue; }
+      if (l.indexOf('CMD> ') === 0) { out.push(l.slice(5)); continue; }
+      if (l.indexOf('R> ') === 0) { out.push(l.slice(3)); continue; }
       var esp = prefijoEspecial(l);
       if (esp) { out.push(esp.resto); continue; }
       out.push(l);

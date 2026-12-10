@@ -77,6 +77,8 @@ enlazar: `#resc-grub/grub-uefi` abre la sección con esa pestaña activa. Los
 | `chroot> cmd` | `(chroot)#` | `cmd` |
 | `grub> ` / `grub rescue> ` / `(initramfs) ` | ese prompt | `cmd` |
 | `PS> cmd` | PowerShell | `cmd` |
+| `CMD> cmd` | CMD de Windows | `cmd` |
+| `R> expresión` | consola de R | `expresión` |
 | `# texto` | comentario | se copia |
 | `\| salida` | salida | **se excluye** |
 

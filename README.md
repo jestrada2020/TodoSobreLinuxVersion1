@@ -25,7 +25,7 @@ python3 -m http.server 8000
 |---|---|
 | **43 secciones** | agrupadas en 11 áreas temáticas |
 | **Pestañas por escenario** | rescate, datos y CLI de IA: cada caso en su pestaña, enlazable |
-| **273 entradas** | indexadas para el buscador de texto completo (incluye cada pestaña) |
+| **356 entradas** | indexadas para el buscador de texto completo (incluye cada pestaña) |
 | **256 filas ASCII** | generadas desde datos, con filtro y conversor interactivo |
 | **1 kit descargable** | arnés de agente con modelos locales, en `descargas/` |
 
@@ -160,6 +160,8 @@ Tipos de bloque disponibles: `tabs` (pestañas con bloques anidados), `sos`, `h2
 | `# texto` | comentario explicativo |
 | `!root comando` | comando con prompt de root; al copiar añade `sudo` |
 | `PS> comando` | línea de PowerShell |
+| `CMD> comando` | línea de CMD de Windows |
+| `R> expresión` | expresión de la consola de R |
 | `\| salida` | salida del programa; **se excluye al copiar** |
 
 ## Privacidad
